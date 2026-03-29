@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Læringsapper fra Arendal Voksenopplæring ITO">
+<title>ITO Apper – Arendal Voksenopplæring</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FFF8F2;
+  --bg2: #FFF0E6;
+  --card-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  --card-hover: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+  --text: #2D2A3E;
+  --text2: #6B6580;
+  --radius: 28px;
+  --teal: #2EC4A8;
+  --orange: #F28C5A;
+  --blue: #5A9EF2;
+  --purple: #A87DE8;
+  --pink: #E87DAE;
+  --gold: #F5B83D;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════ FLOATING SHAPES ═══════ */
+.shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: shapeFloat 18s ease-in-out infinite alternate;
+}
+.shape:nth-child(1) { width: 320px; height: 320px; background: var(--teal); top: -80px; left: -60px; animation-duration: 22s; }
+.shape:nth-child(2) { width: 250px; height: 250px; background: var(--orange); top: 30%; right: -80px; animation-duration: 18s; animation-delay: -4s; }
+.shape:nth-child(3) { width: 200px; height: 200px; background: var(--purple); bottom: 10%; left: 5%; animation-duration: 20s; animation-delay: -8s; }
+.shape:nth-child(4) { width: 180px; height: 180px; background: var(--pink); top: 60%; right: 15%; animation-duration: 16s; animation-delay: -2s; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+.shape:nth-child(5) { width: 140px; height: 140px; background: var(--gold); top: 15%; left: 40%; animation-duration: 24s; animation-delay: -6s; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+
+@keyframes shapeFloat {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33%  { transform: translate(30px, -40px) rotate(10deg) scale(1.05); }
+  66%  { transform: translate(-20px, 20px) rotate(-8deg) scale(0.95); }
+  100% { transform: translate(15px, -15px) rotate(5deg) scale(1.02); }
+}
+
+/* ═══════ LAYOUT ═══════ */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ═══════ HEADER ═══════ */
+.header {
+  text-align: center;
+  padding: 60px 0 20px;
+  animation: fadeUp 0.8s ease-out;
+}
+
+.header-emoji {
+  font-size: 4rem;
+  display: inline-block;
+  animation: wave 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-8deg); }
+  40% { transform: rotate(10deg); }
+  50% { transform: rotate(-4deg); }
+  60% { transform: rotate(0deg); }
+}
+
+.header h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  margin-top: 12px;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.header h1 .highlight {
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-sub {
+  font-size: 1.15rem;
+  color: var(--text2);
+  margin-top: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text2);
+  margin-top: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+/* ═══════ SEARCH ═══════ */
+.search-wrap {
+  max-width: 480px;
+  margin: 28px auto 10px;
+  position: relative;
+  animation: fadeUp 0.8s ease-out 0.15s both;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 20px 16px 52px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 3px solid rgba(0,0,0,0.07);
+  border-radius: 20px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+.search-input::placeholder { color: #B8B0C4; font-weight: 600; }
+.search-input:focus { border-color: var(--teal); box-shadow: 0 4px 24px rgba(46,196,168,0.15); }
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ═══════ APP GRID ═══════ */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+  padding: 24px 0 60px;
+}
+
+/* ═══════ APP CARD ═══════ */
+.app-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.6s ease-out both;
+  position: relative;
+}
+.app-card:nth-child(1) { animation-delay: 0.2s; }
+.app-card:nth-child(2) { animation-delay: 0.35s; }
+.app-card:nth-child(3) { animation-delay: 0.5s; }
+.app-card:nth-child(4) { animation-delay: 0.65s; }
+
+.app-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--card-hover);
+}
+
+.app-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Card banner */
+.card-banner {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-banner .banner-emoji {
+  font-size: 4.5rem;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  animation: gentleBounce 3s ease-in-out infinite;
+}
+
+.card-banner .banner-bg-icon {
+  position: absolute;
+  font-size: 6rem;
+  opacity: 0.1;
+  z-index: 1;
+}
+.card-banner .banner-bg-icon:nth-child(2) { top: -10px; left: 10px; transform: rotate(-15deg); }
+.card-banner .banner-bg-icon:nth-child(3) { bottom: -15px; right: 10px; transform: rotate(20deg); }
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Card body */
+.card-body {
+  padding: 22px 24px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.55;
+  flex: 1;
+  font-weight: 600;
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: 50px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text2);
+}
+
+.card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  transition: filter 0.2s ease;
+  letter-spacing: 0.3px;
+}
+.app-card:hover .card-cta { filter: brightness(1.08); }
+
+/* Themes */
+.theme-space .card-banner { background: linear-gradient(135deg, #0a1628 0%, #1a0a3e 100%); }
+.theme-space .card-tag { background: #E8E0FF; color: #6B4DBA; }
+.theme-space .card-cta { background: linear-gradient(135deg, #6B4DBA, #4D8BF5); }
+.theme-space .banner-emoji { animation-delay: 0s; }
+
+.theme-clock .card-banner { background: linear-gradient(135deg, #E0F7F4 0%, #FFF0E8 100%); }
+.theme-clock .card-tag { background: #E0F7F4; color: #1A8A72; }
+.theme-clock .card-cta { background: linear-gradient(135deg, #2EC4A8, #1A8A72); }
+.theme-clock .banner-emoji { animation-delay: 0.5s; }
+
+/* ═══════ EMPTY STATE ═══════ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+.empty-state.show { display: block; }
+.empty-state .empty-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+.empty-state p { font-size: 1.1rem; color: var(--text2); font-weight: 600; }
+
+/* ═══════ FOOTER ═══════ */
+.footer {
+  text-align: center;
+  padding: 30px 20px 40px;
+  color: var(--text2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 520px) {
+  .header { padding: 40px 0 16px; }
+  .header-emoji { font-size: 3rem; }
+  .card-banner { height: 120px; }
+  .card-banner .banner-emoji { font-size: 3.5rem; }
+  .card-body { padding: 18px 20px 20px; }
+  .card-title { font-size: 1.3rem; }
+  .app-grid { gap: 18px; padding: 20px 0 40px; }
+}
+
+/* ═══════ ACCESSIBILITY ═══════ */
+.app-card:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+.search-input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating background shapes -->
+<div class="shapes">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-emoji">🎓</div>
+    <h1>Våre <span class="highlight">Læringsapper</span></h1>
+    <p class="header-sub">Morsomme apper for å lære og øve – i ditt eget tempo!</p>
+    <div class="header-badge">🏫 Arendal Voksenopplæring · ITO</div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      class="search-input"
+      id="searchInput"
+      placeholder="Søk etter en app..."
+      autocomplete="off"
+      aria-label="Søk etter apper"
+    >
+  </div>
+
+  <!-- App Grid -->
+  <div class="app-grid" id="appGrid">
+
+    <!-- MattAVO -->
+    <a href="https://fikretkurtunyeri-a11y.github.io/mattavo/" class="app-card theme-space" data-name="mattavo matematikk matte regning pluss minus" target="_blank" rel="noopener">
+      <div class="card-banner">
+        <span class="banner-bg-icon">🌍</span>
+        <span class="banner-bg-icon">⭐</span>
+        <span class="banner-emoji">🚀</span>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Matematikk</div>
+        <div class="card-title">MattAVO</div>
+        <div class="card-desc">
+          Lær matematikk mens du reiser gjennom universet! Øv på pluss og minus med stigende vanskelighetsgrad.
+        </div>
+        <div class="card-features">
+          <span class="feature-chip">➕ Pluss & Minus</span>
+          <span class="feature-chip">🪐 8 nivåer</span>
+          <span class="feature-chip">🎵 Lyd & musikk</span>
+        </div>
+        <div class="card-cta">Spill nå →</div>
+      </div>
+    </a>
+
+    <!-- TikTakAVO -->
+    <a href="https://fikretkurtunyeri-a11y.github.io/TikTakAVO/" class="app-card theme-clock" data-name="tiktakavo klokke tid lese klokken time minutt" target="_blank" rel="noopener">
+      <div class="card-banner">
+        <span class="banner-bg-icon">🕐</span>
+        <span class="banner-bg-icon">⏰</span>
+        <span class="banner-emoji">🕐</span>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Klokken</div>
+        <div class="card-title">TikTakAVO</div>
+        <div class="card-desc">
+          Lær å lese klokken! Les, lytt, still viserne og koble sammen – med norsk tale.
+        </div>
+        <div class="card-features">
+          <span class="feature-chip">👀 4 moduser</span>
+          <span class="feature-chip">🔊 Norsk tale</span>
+          <span class="feature-chip">🐻 Flere brukere</span>
+        </div>
+        <div class="card-cta">Spill nå →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Empty state (when search yields no results) -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-emoji">🤔</div>
+    <p>Ingen apper funnet. Prøv et annet søkeord!</p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Arendal Voksenopplæring · ITO-avdelingen
+  </footer>
+
+</div>
+
+<script>
+// ═══════ SEARCH FILTER ═══════
+const searchInput = document.getElementById('searchInput');
+const appGrid = document.getElementById('appGrid');
+const emptyState = document.getElementById('emptyState');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  const cards = appGrid.querySelectorAll('.app-card');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const name = (card.dataset.name || '') + ' ' + card.textContent.toLowerCase();
+    const match = !q || name.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+
+  emptyState.classList.toggle('show', visible === 0);
+});
+
+// ═══════ KEYBOARD SHORTCUT ═══════
+document.addEventListener('keydown', (e) => {
+  // Ctrl/Cmd + K to focus search
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+});
+</script>
+</body>
+</html>
